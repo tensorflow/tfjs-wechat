@@ -34,8 +34,8 @@ TensorFlow.js v2.0 有一个联合包 - @tensorflow/tfjs，包含了六个分npm
 
 
 对于小程序而言，由于有2M的app大小限制，不建议直接使用联合包，而是按照需求加载分包。
-- 如果小程序只需要导入和运行GraphModel模型的的话，建议至少加入tfjs-core， tfjs-converter， tfjs-backend-webgl 和tfjs-backend-cpu包。这样可以尽量减少导入包的大小。
-- 如果需要创建,导入或训练LayersModel模型，需要再加入 tfjs-layers包。
+- 如果小程序只需要导入和运行GraphModel模型的话，建议至少加入tfjs-core， tfjs-converter， tfjs-backend-webgl 和tfjs-backend-cpu包。这样可以尽量减少导入包的大小。
+- 如果需要创建、导入或训练LayersModel模型，需要再加入 tfjs-layers包。
 
 下面的例子是只用到tfjs-core， tfjs-converter，tfjs-backend-webgl 和tfjs-backend-cpu包。代码示例：
 ```
@@ -205,7 +205,7 @@ export class MobileNet {
 }
 ```
 
-然后在app.js中设置 wasm backend, 你可以自行host wasm file以提高下载速度, 下面例子中的 `wasmUrl`可以替代成你host的URL。
+然后在app.js中设置 wasm backend，你可以自行host wasm file以提高下载速度，下面例子中的 `wasmUrl`可以替代成你host的URL。
 ```
     const info = wx.getSystemInfoSync();
     const wasmUrl = 'https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-backend-wasm@2.0.0/wasm-out/tfjs-backend-wasm.wasm';
